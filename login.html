@@ -11,15 +11,19 @@
     // URLパラメータ取得
     const params = new URLSearchParams(window.location.search);
 
-    const loginId = params.get("id");
-    const password = params.get("pw");
+    // QRコードから取得
+    const loginId = params.get("u");
+    const password = params.get("p");
 
     // TAOログインURL
     const taoLoginUrl = "https://staging-cbt-assist.myplanets.jp/tao/tao/Main/login";
 
-    // login_id / password が無い場合
+    // ID/PWが無い場合
     if (!loginId || !password) {
-      document.body.innerHTML = "<h2>IDまたはパスワードがありません</h2>";
+
+      document.body.innerHTML =
+        "<h2>IDまたはパスワードがありません</h2>";
+
     } else {
 
       // TAOログイン画面を開く
