@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>TAO Auto Login</title>
+</head>
+<body>
+  <p>TAOへログインしています...</p>
+
+  <script>
+    // URLパラメータ取得
+    const params = new URLSearchParams(window.location.search);
+
+    const loginId = params.get("id");
+    const password = params.get("pw");
+
+    // TAOログインURL
+    const taoLoginUrl = "https://staging-cbt-assist.myplanets.jp/tao/tao/Main/login";
+
+    // login_id / password が無い場合
+    if (!loginId || !password) {
+      document.body.innerHTML = "<h2>IDまたはパスワードがありません</h2>";
+    } else {
+
+      // TAOログイン画面を開く
+      const loginWindow = window.open(taoLoginUrl, "_blank");
+
+      // 少し待ってから自動入力
+      setTimeout(() => {
+
+        try {
+
+          const doc = loginWindow.document;
+
+          // ID入力
+          doc.querySelector("#login").value = loginId;
+
+          // パスワード入力
+          doc.querySelector("#password").value = password;
+
+          // ログインボタン押下
+          doc.querySelector("#connect").click();
+
+        } catch (e) {
+
+          document.body.innerHTML =
+            "<h2>自動ログインに失敗しました</h2>" +
+            "<p>ブラウザのポップアップ制限の可能性があります。</p>";
+
+        }
+
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
